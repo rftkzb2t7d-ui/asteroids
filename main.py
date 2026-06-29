@@ -34,7 +34,8 @@ def main():
         # Fill screen with solid black:
         screen.fill("black")
         
-        # Draw the player:
+        # Update and draw the player:
+        player_obj.update(dt)
         player_obj.draw(screen)
 
         # Refresh the screen:
