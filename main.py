@@ -1,6 +1,7 @@
 import pygame
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state
+from player import Player
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -17,6 +18,9 @@ def main():
     # Get new instance of GUI window:
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    # Instantiate a player:
+    player_obj = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+
     # Enter the game loop:
     while True:
         # Log the state:
@@ -29,6 +33,9 @@ def main():
 
         # Fill screen with solid black:
         screen.fill("black")
+        
+        # Draw the player:
+        player_obj.draw(screen)
 
         # Refresh the screen:
         pygame.display.flip()
